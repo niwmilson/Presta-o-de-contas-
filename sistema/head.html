@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prestação de contas 2026</title>
+<meta name="claude:search" content="Sistema interno de prestação de contas mensal de um condomínio, com visão geral dos meses e conferência de cada lançamento bancário. Cada lançamento bancário aparece numa lista com botões para aceitar, recusar ou justificar, e um painel mostra o documento de suporte ou o motivo da pendência. Funciona como uma conferência de auditoria, com filtros por situação e resumo das decisões.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, conferência de auditoria, calma e precisa
+   IDEA: livro de conferência com carimbo de visto em cada lançamento
+   PICTURE: a própria lista de lançamentos com o painel do documento ao lado
+   COLOUR and TYPE: azul do condomínio, verde do visto, vermelho de recusa, laranja de dúvida; Archivo
+   LAYOUT: barra de resumo, filtros, lista; painel lateral (tela cheia no celular) */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1418);--ink:light-dark(#14212b,#e6edf2);--mut:light-dark(#5f6b73,#93a1ab);--line:light-dark(#dfe5ea,#26313a);--card:light-dark(#f6f8fa,#151d23);--az:light-dark(#1b6fa8,#5aa9e0);--ok:light-dark(#2e7d32,#6cc070);--okb:light-dark(#e8f5e9,#15291a);--am:light-dark(#b26a00,#f0a63c);--amb:light-dark(#fff4e0,#2c2110);--vm:light-dark(#b3261e,#ff7a70);--vmb:light-dark(#fbe9e7,#2e1513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--az);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:22px max(4vw,16px) 14px;border-bottom:4px solid var(--az);display:grid;gap:14px}
+.top h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.08;font-stretch:112%;font-weight:800;text-wrap:balance}
+.top p{margin:0;color:var(--mut);font-size:14px}
+.brand{display:flex;gap:14px;align-items:center}.brand img{border-radius:50%;flex:none}
+.months{display:flex;flex-wrap:wrap;gap:6px}
+.months a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.months a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#mhead h2{margin:0;font-size:22px;font-stretch:110%}#mhead p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.meter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.meter div{background:var(--card);border-radius:8px;padding:10px 12px}
+.meter b{display:block;font-size:clamp(20px,2.6vw,28px);font-stretch:110%;line-height:1.1;white-space:nowrap}
+.meter span{font-size:13px;color:var(--mut)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:flex}.bar i{display:block;height:100%}
+@media(max-width:600px){.meter{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="top">
+  <div class="brand"><img src="img/logo.jpg" alt="" width="48" height="48"><div><h1>Prestação de contas 2026</h1>
+  <p>Condomínio Residencial Parque Paraíso das Águas · conta SICOOB 55.249-6 · conferência de cada pagamento com comprovante e documento de suporte</p></div></div>
+  <nav class="months" id="months" aria-label="Meses"></nav>
+  <div id="mhead"></div>
+  <div class="meter" id="meter"></div>
+  <div class="bar" id="bar" aria-hidden="true"></div>
+</header>
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.tab{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px}
+.tab[aria-pressed=true]{background:var(--az);border-color:var(--az);color:#fff}
+.tab em{font-style:normal;opacity:.75;margin-left:4px}
+.tools input{flex:1 1 180px;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:16px Archivo,sans-serif;background:var(--bg);color:var(--ink)}
+.copy{margin-left:auto;border:1px solid var(--az);color:var(--az);background:none;border-radius:8px;padding:8px 14px;min-height:40px;font-size:14px}
+.save{font-size:13px;color:var(--mut);width:100%}
+</style>
+<nav class="tools" id="tools" aria-label="Filtros">
+  <div id="tabs" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+  <input id="q" type="search" placeholder="Buscar nº, favorecido ou valor" aria-label="Buscar">
+  <button class="copy" id="copy">Copiar resumo</button>
+  <div class="save" id="save">Conectando ao armazenamento…</div>
+</nav>

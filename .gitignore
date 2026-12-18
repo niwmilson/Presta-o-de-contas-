@@ -1,0 +1,26 @@
+# Dados do cliente: extratos, comprovantes, CPFs, salários. Nunca versionar.
+trabalho/
+saida/
+sistema/data/
+sistema/img/
+sistema/index.html
+lovable/pacote/
+scripts/support_map.py
+config_local.json
+CLAUDE.local.md
+*.zip
+*.ofx
+*.xlsx
+*.pdf
+*.jpg
+*.jpeg
+*.png
+!sistema/img/.gitkeep
+
+# Python / sistema
+__pycache__/
+*.pyc
+.venv/
+desktop.ini
+Thumbs.db
+.claude/settings.local.json
